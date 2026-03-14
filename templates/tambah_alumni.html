@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Tambah Alumni</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Tambah Data Alumni</h2>
+
+<form method="POST">
+
+<label>Nama</label>
+<input type="text" name="nama" required>
+
+<label>Program Studi</label>
+<input type="text" name="prodi" required>
+
+<label>Tahun Lulus</label>
+<input type="number" name="tahun" required>
+
+<button type="submit" class="btn">Simpan</button>
+
+</form>
+
+<br>
+
+<a href="/">
+<button class="btn-kembali">Kembali</button>
+</a>
+
+</div>
+
+</body>
+</html>

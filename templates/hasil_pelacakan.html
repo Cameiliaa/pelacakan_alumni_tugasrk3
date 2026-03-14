@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hasil Pelacakan Alumni</title>
+</head>
+<body>
+
+<h2>Hasil Pelacakan Alumni</h2>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>ID</th>
+        <th>Nama</th>
+        <th>Program Studi</th>
+        <th>Tahun Lulus</th>
+        <th>Status</th>
+    </tr>
+
+    {% for alumni in alumni_list %}
+    <tr>
+        <td>{{ alumni[0] }}</td>
+        <td>{{ alumni[1] }}</td>
+        <td>{{ alumni[2] }}</td>
+        <td>{{ alumni[3] }}</td>
+        <td>{{ alumni[4] }}</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+<br>
+
+<a href="/">
+    <button>Kembali ke Beranda</button>
+</a>
+
+</body>
+</html>

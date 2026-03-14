@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Sistem Pelacakan Alumni</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Sistem Pelacakan Alumni</h1>
+
+<a href="/tambah">
+<button class="btn">Tambah Alumni</button>
+</a>
+
+<table>
+
+<tr>
+<th>ID</th>
+<th>Nama</th>
+<th>Prodi</th>
+<th>Tahun</th>
+<th>Status</th>
+<th>Aksi</th>
+</tr>
+
+{% for alumni in alumni_list %}
+
+<tr>
+
+<td>{{ alumni['id'] }}</td>
+<td>{{ alumni['nama'] }}</td>
+<td>{{ alumni['prodi'] }}</td>
+<td>{{ alumni['tahun'] }}</td>
+<td>{{ alumni['status'] }}</td>
+
+<td>
+
+<a href="/lacak/{{ alumni['id'] }}">
+<button class="btn-lacak">Lacak</button>
+</a>
+
+<a href="/verifikasi/{{ alumni['id'] }}">
+<button class="btn-verif">Verifikasi</button>
+</a>
+
+<br><br>
+
+<a target="_blank" href="https://www.linkedin.com/search/results/all/?keywords={{ alumni['nama'] }}">
+<button class="btn-sosial">LinkedIn</button>
+</a>
+
+<a target="_blank" href="https://www.google.com/search?q={{ alumni['nama'] }}">
+<button class="btn-sosial">Google</button>
+</a>
+
+<a target="_blank" href="https://www.instagram.com/explore/tags/{{ alumni['nama'] }}">
+<button class="btn-sosial">Instagram</button>
+</a>
+
+<a target="_blank" href="https://www.facebook.com/search/top?q={{ alumni['nama'] }}">
+<button class="btn-sosial">Facebook</button>
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>
